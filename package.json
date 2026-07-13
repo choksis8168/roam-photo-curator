@@ -1,0 +1,19 @@
+{
+  "name": "trip-photo-curator",
+  "version": "1.0.0",
+  "description": "Turn a messy trip photo folder into a curated day-by-day recap.",
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "NODE_ENV=production node server/index.js",
+    "test": "node --test",
+    "check": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "heic-convert": "^2.1.0",
+    "sharp": "^0.33.5"
+  }
+}

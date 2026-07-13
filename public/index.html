@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trip Photo Curator</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>Roam Photo Curator</h1>
+          <p class="subtitle">Turn a messy trip folder into a curated day-by-day recap</p>
+        </div>
+        <div id="aiStatus" class="status-pill">Checking AI...</div>
+      </header>
+
+      <section class="hero">
+        <div class="dropzone" id="dropzone">
+          <input id="fileInput" type="file" accept="image/*,image/heic,image/heif,.heic,.heif,.HEIC,.HEIF" webkitdirectory directory multiple hidden>
+          <input id="multiInput" type="file" accept="image/*,image/heic,image/heif,.heic,.heif,.HEIC,.HEIF" multiple hidden>
+          <div class="drop-stamp">Roam</div>
+          <div class="drop-icon">+</div>
+          <div>
+            <h2>Drop a folder of trip photos</h2>
+            <p>Originals stay here. Only compressed thumbnails go to vision analysis.</p>
+          </div>
+          <div class="actions">
+            <button id="folderButton" class="primary">Choose Folder</button>
+            <button id="filesButton">Choose Images</button>
+          </div>
+        </div>
+        <aside class="panel">
+          <h3>Preferences</h3>
+          <p class="panel-note">Tune the recap, then apply preferences instantly. Re-analyze AI only when you want a fresh vision pass.</p>
+          <label>People <input id="prefPeople" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+          <label>Scenery <input id="prefScenery" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+          <label>Food/details <input id="prefFood" type="range" min="0" max="1" step="0.05" value="0.45"></label>
+          <label>Landmarks <input id="prefLandmarks" type="range" min="0" max="1" step="0.05" value="0.7"></label>
+          <label>Max per day <input id="prefMax" type="number" min="3" max="60" value="18"></label>
+          <div class="panel-actions">
+            <button id="rerunButton">Apply Preferences</button>
+            <button id="reanalyzeButton" class="primary">Re-analyze AI</button>
+            <button id="analyzeMoreButton" type="button">Analyze More with AI</button>
+          </div>
+          <div class="memory-panel">
+            <div class="memory-head">
+              <h4>Preference Memory</h4>
+              <button id="resetMemoryButton" type="button">Reset</button>
+            </div>
+            <p id="learnedToast" class="learned-toast" hidden>Roam learned from this.</p>
+            <p id="preferenceMemoryList" class="memory-copy"></p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="progress-wrap">
+        <div class="progress-head">
+          <strong id="progressLabel">Ready for photos</strong>
+          <span id="progressCounts">0 photos</span>
+        </div>
+        <div class="bar"><div id="progressBar"></div></div>
+      </section>
+
+      <section class="summary" id="summary"></section>
+      <section class="review-queue" id="reviewQueue"></section>
+
+      <section class="workspace">
+        <nav class="days" id="dayNav"></nav>
+        <section class="timeline" id="timeline">
+          <div class="empty">
+            <h2>No trip loaded yet</h2>
+            <p>Upload a folder to see day groups, duplicate clusters, AI insights, and keeper recommendations.</p>
+          </div>
+        </section>
+        <aside class="export-panel">
+          <h3>Trip Recap</h3>
+          <p>Your export becomes an interactive day-by-day travel story with selected keepers, captions, locations when available, and photo details.</p>
+          <button id="exportButton" class="primary">Export Trip Story</button>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
